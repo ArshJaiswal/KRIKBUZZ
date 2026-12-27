@@ -291,3 +291,10 @@ WS_URL=wss://your-api-domain/ws npm run load
   Numbers never come from the LLM. For **Ask the match**, the model only classifies the question into a predefined intent JSON and server-side aggregations compute the answer. For **ball commentary**, a regex checks every number in the reply against the delivery's input fields and falls back to a template if any foreign number appears.
 - **What breaks first at 100,000 fans?**
   First: single Node.js process WebSocket fan-out CPU/memory. Next: reconnect storms querying MongoDB. Third: hot chat broadcast volume. Fix with multiple WebSocket instances behind a load balancer connected via **Redis pub/sub**, an in-memory ring buffer of recent balls, Redis sorted sets for the leaderboard, jittered reconnects, and batched/sampled chat fan-out.
+
+---
+
+## AI Usage Log
+- **Runtime AI (inside the app)**: **Gemini (`gemini-3.5-flash-lite`) → Groq (`openai/gpt-oss-20b`) → grounded deterministic templates** power ball commentary, chat moderation (`HTTP 422`), intent classification for **Ask the match**, and innings summaries (3 highlights).
+- **Guardrails**: Commentary validates numeric tokens against delivery input; Ask the match computes all numbers strictly from MongoDB/scorecard aggregations (never from the LLM); chat moderation runs a local EN/HI/PA filter before the LLM check.
+- **Development assistance**: Used an AI coding assistant for scaffolding, UI refinement, test authoring, and debugging; all endpoints, scorecard rules, load tests, and live deployments were verified directly.
