@@ -1,0 +1,281 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Clean Broadcast Light (default — ESPNcricinfo / Cricbuzz pro) */
+  --kb-bg: #f1f4f8;
+  --kb-card: #ffffff;
+  --kb-card-alt: #f6f8fb;
+  --kb-border: #e2e8f0;
+  --kb-text: #0f1d32;
+  --kb-muted: #5a6a82;
+  --kb-primary: #0a6b41;
+  --kb-primary-fg: #ffffff;
+  --kb-amber: #b45309;
+  --kb-amber-fg: #ffffff;
+  --kb-wicket: #c81e1e;
+  --kb-four: #0369a1;
+  --kb-six: #6d28d9;
+  --kb-navy: #0f1d32;
+}
+
+.dark {
+  /* Optional Broadcast Night mode */
+  --kb-bg: #0a111e;
+  --kb-card: #121c2d;
+  --kb-card-alt: #18253b;
+  --kb-border: rgba(255, 255, 255, 0.08);
+  --kb-text: #f1f5f9;
+  --kb-muted: #8fa1bc;
+  --kb-primary: #10b981;
+  --kb-primary-fg: #022c22;
+  --kb-amber: #f59e0b;
+  --kb-amber-fg: #1c1102;
+  --kb-wicket: #f87171;
+  --kb-four: #38bdf8;
+  --kb-six: #a78bfa;
+  --kb-navy: #0c1524;
+}
+
+html {
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--kb-bg);
+  color: var(--kb-text);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp subtle broadcast animations */
+@keyframes kb-glow-six {
+  0% {
+    box-shadow: 0 0 0 0 rgba(109, 40, 217, 0.28);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(109, 40, 217, 0.08);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(109, 40, 217, 0);
+  }
+}
+
+@keyframes kb-glow-four {
+  0% {
+    box-shadow: 0 0 0 0 rgba(3, 105, 161, 0.26);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(3, 105, 161, 0.08);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(3, 105, 161, 0);
+  }
+}
+
+@keyframes kb-glow-wicket {
+  0% {
+    box-shadow: 0 0 0 0 rgba(200, 30, 30, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(200, 30, 30, 0.1);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(200, 30, 30, 0);
+  }
+}
+
+@keyframes kb-pulse-soft {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* Subtle broadcast motion for custom batsman & bowler illustrations */
+@keyframes kb-bat-ready {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-2px) rotate(-1.5deg);
+  }
+}
+
+@keyframes kb-bat-hit-lunge {
+  0% {
+    transform: scale(1) rotate(0deg) translateX(0);
+  }
+  28% {
+    transform: scale(1.06) rotate(-5deg) translateX(-2px);
+  }
+  58% {
+    transform: scale(1.09) rotate(7deg) translateX(5px);
+  }
+  100% {
+    transform: scale(1) rotate(0deg) translateX(0);
+  }
+}
+
+@keyframes kb-bowl-stride {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0deg);
+  }
+  45% {
+    transform: translateX(-3px) rotate(-2.5deg);
+  }
+  75% {
+    transform: translateX(-1px) rotate(1deg);
+  }
+}
+
+.anim-bat-ready {
+  animation: kb-bat-ready 2.4s ease-in-out infinite;
+}
+
+.anim-bat-hit-lunge {
+  animation: kb-bat-hit-lunge 0.7s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+.anim-bowl-stride {
+  animation: kb-bowl-stride 2.4s ease-in-out infinite;
+}
+
+/* Live side pitch & wagon wheel animations */
+@keyframes kb-draw-line {
+  0% {
+    stroke-dashoffset: 220;
+    opacity: 0.2;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes kb-pop-ring {
+  0% {
+    transform: scale(0.35);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+@keyframes kb-bat-sweep {
+  0%,
+  35% {
+    transform: rotate(0deg);
+  }
+  52% {
+    transform: rotate(-110deg);
+  }
+  72% {
+    transform: rotate(-75deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes kb-stump-shake {
+  0%,
+  45% {
+    transform: translateX(0);
+  }
+  52% {
+    transform: translateX(-2px) rotate(-6deg);
+  }
+  62% {
+    transform: translateX(2px) rotate(5deg);
+  }
+  72% {
+    transform: translateX(0) rotate(0deg);
+  }
+}
+
+.pitch-delivery-line {
+  stroke-dasharray: 220;
+  animation: kb-draw-line 0.9s ease-out forwards;
+}
+
+.pitch-shot-trail {
+  stroke-dasharray: 220;
+  animation: kb-draw-line 0.7s ease-out 0.65s both;
+}
+
+.pitch-bounce-ring,
+.pitch-release-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: kb-pop-ring 1.1s ease-out infinite;
+}
+
+.pitch-bat-sweep {
+  animation: kb-bat-sweep 1.8s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+.pitch-stump-shake {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: kb-stump-shake 1.4s ease-out 1;
+}
+
+.flash-six {
+  animation: kb-glow-six 0.7s ease-out;
+}
+.flash-four {
+  animation: kb-glow-four 0.65s ease-out;
+}
+.flash-wicket {
+  animation: kb-glow-wicket 0.7s ease-out;
+}
+.pulse-dot {
+  animation: kb-pulse-soft 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flash-six,
+  .flash-four,
+  .flash-wicket,
+  .pulse-dot,
+  .anim-bat-ready,
+  .anim-bat-hit-lunge,
+  .anim-bowl-stride,
+  .pitch-delivery-line,
+  .pitch-shot-trail,
+  .pitch-bounce-ring,
+  .pitch-release-ring,
+  .pitch-bat-sweep,
+  .pitch-stump-shake {
+    animation: none !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.25);
+  border-radius: 999px;
+}
