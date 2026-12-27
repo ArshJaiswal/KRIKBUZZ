@@ -3,9 +3,9 @@
 A real-time, mobile-first cricket match centre with AI commentary, over predictions, moderated fan chat, grounded match Q&A, live pitch animations, and an interactive Wagon Wheel — built on the **MERN stack** with native **`ws` WebSockets** and a **Clean Broadcast Light / Night** theme.
 
 ## Live Links
-- **Web App**: `<add-your-vercel-url-after-deploy>`
-- **API Health**: `<add-your-api-url>/api/health`
-- **WebSocket**: `wss://<add-your-api-url>/ws?matchId=demo&since=0`
+- **Web App**: https://krikbuzz-lac-eta.vercel.app/
+- **API Health**: https://krikbuzz-z9wn.onrender.com/api/health
+- **WebSocket**: `wss://krikbuzz-z9wn.onrender.com/ws?matchId=demo&since=0`
 
 ---
 
@@ -241,19 +241,20 @@ Latest verified results:
 - **Unit tests** (`npm run test:unit`): **13/13 passed** (4 test files)
 - **Contract tests** (`npm run test:contract`): **9/9 passed** against MongoDB v8.2.7
 - **Production build** (`npm run build`): **Passed** (`dist/` built cleanly)
-- **50-client WebSocket load test** (`npm run load` against `ws://localhost:4000/ws?matchId=demo`):
+- **50-client WebSocket load test — live Render** (`WS_URL=wss://krikbuzz-z9wn.onrender.com/ws npm run load`):
   ```text
   Connected clients : 50/50
   Errors            : 0
   Unique seqs seen  : 5
   Total ball frames : 250
-    seq #4052: delivered to 50/50 clients in 9ms spread
-    seq #4053: delivered to 50/50 clients in 3ms spread
-    seq #4054: delivered to 50/50 clients in 6ms spread
-    seq #4055: delivered to 50/50 clients in 5ms spread
-    seq #4056: delivered to 50/50 clients in 6ms spread
+    seq #52: delivered to 50/50 clients in 319ms spread
+    seq #53: delivered to 50/50 clients in 268ms spread
+    seq #54: delivered to 50/50 clients in 175ms spread
+    seq #55: delivered to 50/50 clients in 185ms spread
+    seq #56: delivered to 50/50 clients in 310ms spread
   Seqs reaching all : 5
-  Max fan-out spread: 9ms (target < 1000ms)
+  Max fan-out spread: 319ms (target < 1000ms)
+  Replay since #53  : [54, 55, 56] (no gaps, no duplicates)
   Status            : PASS
   ```
 
